@@ -16,6 +16,7 @@ namespace NAPS2.Scan.Twain.Legacy
     {
         public static ScanDevice SelectDeviceUI()
         {
+            TwainLog.Begin("Select a device (Legacy)");
             var tw = new Twain();
             if (!tw.Init(Application.OpenForms[0].Handle))
             {
@@ -35,6 +36,7 @@ namespace NAPS2.Scan.Twain.Legacy
 
         public static List<ScanDevice> GetDeviceList()
         {
+            TwainLog.Begin("Device list (Legacy)");
             var tw = new Twain();
             if (!tw.Init(Application.OpenForms[0].Handle))
             {
@@ -68,6 +70,7 @@ namespace NAPS2.Scan.Twain.Legacy
             var form = Invoker.Current.InvokeGet(formFactory.Create<FTwainGui>);
             var mf = new TwainMessageFilter(settings, tw, form);
             Invoker.Current.Invoke(() => form.ShowDialog(pForm));
+            TwainLog.Write($"end of scan, {mf.Bitmaps.Count} image(s)");
             foreach (var b in mf.Bitmaps)
             {
                 source.Put(b);
@@ -130,6 +133,7 @@ namespace NAPS2.Scan.Twain.Legacy
 
                                 using (Bitmap bmp = DibUtils.BitmapFromDib(img, out bitcount))
                                 {
+                                    TwainLog.Write($"image converted: {bmp.Width} x {bmp.Height} px, {bitcount} bits/pixel, {bmp.HorizontalResolution} x {bmp.VerticalResolution} dpi");
                                     Bitmaps.Add(new ScannedImage(bmp, bitcount == 1 ? ScanBitDepth.BlackWhite : ScanBitDepth.C24Bit, settings.MaxQuality, settings.Quality));
                                 }
                             }
@@ -173,6 +177,7 @@ namespace NAPS2.Scan.Twain.Legacy
                 catch (Exception ex)
                 {
                     Log.ErrorException("An error occurred while interacting with TWAIN.", ex);
+                    TwainLog.Write("ERROR " + ex);
                     EndingScan();
                     form.Close();
                 }

@@ -548,4 +548,10 @@ Cancel: decide later.</value>
   <data name="Separator" xml:space="preserve">
     <value> Separator</value>
   </data>
+  <data name="TwainLogEnable" xml:space="preserve">
+    <value>Log TWAIN calls (scanner diagnostics)</value>
+  </data>
+  <data name="TwainLogOpenFolder" xml:space="preserve">
+    <value>Open the log folder</value>
+  </data>
 </root>

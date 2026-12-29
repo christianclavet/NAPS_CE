@@ -534,4 +534,10 @@
   <data name="Separator" xml:space="preserve">
     <value> séparateur</value>
   </data>
+  <data name="TwainLogEnable" xml:space="preserve">
+    <value>Journaliser les appels TWAIN (diagnostic du numériseur)</value>
+  </data>
+  <data name="TwainLogOpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier du journal</value>
+  </data>
 </root>

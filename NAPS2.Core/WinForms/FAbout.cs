@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using NAPS2.Config;
 using NAPS2.Lang.Resources;
 using NAPS2.Logging;
+using NAPS2.Scan.Twain;
 using NAPS2.Util;
 
 namespace NAPS2.WinForms
@@ -24,6 +25,9 @@ namespace NAPS2.WinForms
             // Some of the localization tools I use don't handle line breaks consistently.
             // This compensates by replacing "\n" with actual line breaks. --Ben
             labelCopyright.Text = labelCopyright.Text.Replace("\\n", "\n");
+            cbTwainLog.Text = MiscResources.TwainLogEnable;
+            linkTwainLog.Text = MiscResources.TwainLogOpenFolder;
+            cbTwainLog.Checked = TwainLog.Enabled;
             // Grow the form to fit the copyright text if necessary
             Width = Math.Max(Width, labelCopyright.Right + 25);
 
@@ -96,6 +100,30 @@ namespace NAPS2.WinForms
         private void linkLabel3_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             Process.Start("http://www.tactgroup.com");
+        }
+
+        private void cbTwainLog_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cbTwainLog.Checked == TwainLog.Enabled)
+            {
+                return;
+            }
+            try
+            {
+                TwainLog.Enabled = cbTwainLog.Checked;
+            }
+            catch (Exception ex)
+            {
+                Log.ErrorException("Could not change the TWAIN log option.", ex);
+                MessageBox.Show(ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cbTwainLog.Checked = TwainLog.Enabled;
+            }
+        }
+
+        private void linkTwainLog_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            // The file is selected in its folder once it exists, ready to be sent
+            Process.Start("explorer.exe", File.Exists(TwainLog.LogPath) ? $"/select,\"{TwainLog.LogPath}\"" : $"\"{Paths.AppData}\"");
         }
 
         private void label4_Click(object sender, EventArgs e)
