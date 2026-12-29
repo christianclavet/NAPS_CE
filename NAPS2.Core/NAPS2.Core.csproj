@@ -391,6 +391,7 @@
     <Compile Include="Scan\Twain\Legacy\TwainApi.cs" />
     <Compile Include="Scan\Twain\Legacy\TwainDefs.cs" />
     <Compile Include="Scan\Twain\Legacy\TwainLib.cs" />
+    <Compile Include="Scan\Twain\TwainLog.cs" />
     <Compile Include="Scan\Twain\TwainWrapper.cs" />
     <Compile Include="Scan\Images\Transforms\UnsafeImageOps.cs" />
     <Compile Include="Util\ChangeTracker.cs" />

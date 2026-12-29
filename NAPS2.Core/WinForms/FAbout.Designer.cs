@@ -45,6 +45,8 @@ namespace NAPS2.WinForms
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
+            this.cbTwainLog = new System.Windows.Forms.CheckBox();
+            this.linkTwainLog = new System.Windows.Forms.LinkLabel();
             ((System.ComponentModel.ISupportInitialize)(this.logoPictureBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnDonate)).BeginInit();
             this.SuspendLayout();
@@ -130,10 +132,29 @@ namespace NAPS2.WinForms
             this.label4.Name = "label4";
             this.label4.Click += new System.EventHandler(this.label4_Click);
             // 
+            // cbTwainLog
+            // 
+            this.cbTwainLog.AutoSize = true;
+            this.cbTwainLog.Location = new System.Drawing.Point(142, 238);
+            this.cbTwainLog.Name = "cbTwainLog";
+            this.cbTwainLog.TabIndex = 43;
+            this.cbTwainLog.CheckedChanged += new System.EventHandler(this.cbTwainLog_CheckedChanged);
+            // 
+            // linkTwainLog
+            // 
+            this.linkTwainLog.AutoSize = true;
+            this.linkTwainLog.Location = new System.Drawing.Point(158, 256);
+            this.linkTwainLog.Name = "linkTwainLog";
+            this.linkTwainLog.TabIndex = 44;
+            this.linkTwainLog.TabStop = true;
+            this.linkTwainLog.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkTwainLog_LinkClicked);
+            // 
             // FAbout
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.linkTwainLog);
+            this.Controls.Add(this.cbTwainLog);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
@@ -173,5 +194,7 @@ namespace NAPS2.WinForms
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.CheckBox cbTwainLog;
+        private System.Windows.Forms.LinkLabel linkTwainLog;
     }
 }

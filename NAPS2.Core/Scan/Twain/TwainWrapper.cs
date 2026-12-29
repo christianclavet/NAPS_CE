@@ -73,6 +73,7 @@ namespace NAPS2.Scan.Twain
 
         private static List<ScanDevice> InternalGetDeviceList(TwainImpl twainImpl)
         {
+            TwainLog.Begin($"Device list ({twainImpl})");
             PlatformInfo.Current.PreferNewDSM = twainImpl != TwainImpl.OldDsm;
             var session = new TwainSession(TwainAppId);
             session.Open();
@@ -97,6 +98,7 @@ namespace NAPS2.Scan.Twain
         // Trying to get the capabilities with a button
         public string GetCaps(TwainImpl twainImpl, ScanDevice device)
         {
+            TwainLog.Begin($"Capabilities of \"{device?.Name}\" ({twainImpl})");
             PlatformInfo.Current.PreferNewDSM = twainImpl != TwainImpl.OldDsm;
             var session = new TwainSession(TwainAppId);
             
@@ -184,6 +186,7 @@ namespace NAPS2.Scan.Twain
         private void InternalScan(TwainImpl twainImpl, IWin32Window dialogParent, ScanDevice scanDevice, ScanProfile scanProfile, ScanParams scanParams,
             CancellationToken cancelToken, ScannedImageSource.Concrete source, Action<ScannedImage, ScanParams, string> runBackgroundOcr)
         {
+            TwainLog.Begin($"Scan with \"{scanDevice?.Name}\" (mode={twainImpl}, native UI={scanProfile.UseNativeUI}, NoUI={scanParams.NoUI})");
             if (dialogParent == null)
             {
                 dialogParent = new BackgroundForm();

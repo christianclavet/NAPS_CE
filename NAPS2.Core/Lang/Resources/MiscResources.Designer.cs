@@ -1304,6 +1304,24 @@ namespace NAPS2.Lang.Resources {
         }
         
         /// <summary>
+        ///   Recherche une chaîne localisée semblable à Log TWAIN calls (scanner diagnostics).
+        /// </summary>
+        internal static string TwainLogEnable {
+            get {
+                return ResourceManager.GetString("TwainLogEnable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Recherche une chaîne localisée semblable à Open the log folder.
+        /// </summary>
+        internal static string TwainLogOpenFolder {
+            get {
+                return ResourceManager.GetString("TwainLogOpenFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Recherche une chaîne localisée semblable à Update Progress.
         /// </summary>
         internal static string UpdateProgress {
